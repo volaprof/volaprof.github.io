@@ -1,0 +1,18 @@
+body {
+    background-color: #295fdd;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.title {
+    font-family: 'Love Light', cursive;
+    font-size: 300px;
+    color: #F6F1E8;
+    place-items: center;
+}
+
+h2 {
+
+}
