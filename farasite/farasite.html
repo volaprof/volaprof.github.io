@@ -1,12 +1,642 @@
 <!DOCTYPE html>
 <html>
-<head>
-    <meta charset="UTF-8" />
-    <title>Faramond's Site (Farasite)</title>
-    <link rel="stylesheet" href="farasite.css">
-</head>
-<body>
-    <h1 class = "title"> Hello2 </h1>
-    <h2> Hi </h2>
-</body>
+ <head>
+  <title>Website for You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    .word {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: inline-block;
+      margin: 0 2px;
+    }
+    .word.visible {
+      opacity: 1;
+    }
+    
+    .decor-element {
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      position: absolute;
+    }
+    .decor-element.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    .heart {
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      font-size: 28px;
+      color: #4169E1;
+      margin-top: 15px;
+    }
+    .heart.show {
+      opacity: 1;
+    }
+
+    .continueBtn{
+      margin-top:12px;
+      padding:6px 18px;
+      font-size:16px;
+      border:none;
+      border-radius:8px;
+      background-color:#6495ED;
+      color:white;
+      cursor:pointer;
+      font-family:'Dancing Script',cursive;
+    }
+    
+    .page3-text {
+      position: relative;
+      z-index: 2;
+      color: #FFFFFF;
+      font-size: clamp(18px, 5vw, 24px);
+      line-height: 1.9;
+      text-align: left;
+      max-width: 88%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 30px 25px;
+      background-color: rgba(0, 0, 20, 0.6);
+      border-radius: 18px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+    }
+    
+    .page3-word {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: inline-block;
+      margin: 0 3px;
+    }
+    .page3-word.visible {
+      opacity: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-10px);
+      }
+      60% {
+        transform: translateY(-5px);
+      }
+    }
+  </style>
+ </head>
+  <body style="text-align:center;background-color:#2C3E80;padding:50px 20px;min-height:100vh;font-family:'Dancing Script',cursive;">
+
+    <!-- 📍 PAGE 1 -->
+    <div id="slide1">
+      <h1 style="font-size:60px;color:#2A76E8;margin:0 0 20px 0;">Hello</h1> 
+      <h2 style="font-size:44px;color:#6397E0;margin:0 0 20px 0;">I wanted to make a website for your birthday.</h2>
+      <h3 style="font-size:36px;color:#81B1E8;margin:0 0 20px 0;">So, here it is.</h3>
+      <h4 style="font-size:30px;color:#A4C7F0;margin:0 0 30px 0;">I hope you like it.</h4>
+      
+      <p style="font-size:26px;color:#00BFFF;margin-top:50px;margin-bottom:25px;">Would you like to continue?</p>
+      
+      <div style="display:flex;justify-content:center;gap:30px;">
+        <div id="yesButton" onclick="goToSlide2()" style="width:140px;height:50px;background-color:#6495ED;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;color:#FFF;">Yes✨</div>
+        <div id="noButton" onclick="runAway()" style="width:140px;height:50px;background-color:#032360;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#FFF;position:relative;transition:all 0.2s ease;">No</div>
+      </div>
+    </div>
+    <!-- 🎁 PAGE 2 -->
+    <div id="slide2" style="display:none;opacity:0;transition:opacity 1s ease;position:fixed;top:0;left:0;width:100vw;height:100vh;background-color:#0A1A3F;overflow:hidden;">
+      
+      <!-- 🎀 BUNTING -->
+      <img class="decor-element" id="bunting" 
+           style="top:2%;left:50%;transform:translateX(-50%) scale(0.6);width:75%;max-width:400px;" 
+           src="https://i.imgur.com/edH8XY3.png" alt="Bunting">
+      
+      <!-- 🎈 BALLOONS + PARTY HAT -->
+      <img class="decor-element" id="balloons-top-left" 
+           style="top:8%;left:3%;width:100px;" 
+           src="https://i.imgur.com/FlFMPwW.png" alt="Balloons">
+      
+      <img class="decor-element" id="partyhat" 
+           style="top:14%;left:10%;width:60px;" 
+           src="https://i.imgur.com/9IMj2zR.png" alt="Party Hat">
+      
+      <!-- 🎆 FIREWORK -->
+      <img class="decor-element" id="firework-top-right" 
+           style="top:10%;right:4%;width:90px;" 
+           src="https://i.imgur.com/iwKAGAP.png" alt="Firework">
+      
+      <img class="decor-element" id="firework-bottom-left" 
+           style="bottom:12%;left:4%;width:85px;" 
+           src="https://i.imgur.com/pOhDB71.png" alt="Firework">
+      
+      <!-- 🎁 GIFT BOX -->
+      <img class="decor-element" id="giftbox" 
+           style="bottom:2%;left:6%;width:100px;" 
+           src="https://i.imgur.com/z8MslHQ.png" alt="Gift Box">
+      
+      <img class="decor-element" id="balloons-bottom-right" 
+           style="bottom:2%;right:3%;width:100px;" 
+           src="https://i.imgur.com/fKy2JnL.png" alt="Balloons">
+
+      <div id="toName" style="position:absolute;top:8%;left:50%;transform:translateX(-50%);text-align:center;z-index:10;">
+        <p style="font-size:clamp(20px,5vw,24px);color:#00BFFF;">
+          <span class="word">To:</span> <span class="word">Khea</span> <span class="word">Bostrillo</span>
+        </p>
+      </div>
+
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:85%;max-width:360px;text-align:center;z-index:10;margin-top:10px;">
+        <h2 style="font-size:clamp(48px,14vw,70px);color:#1E60B0;margin-bottom:20px;line-height:1.1;">
+          <span class="word">Happy</span><br>
+          <span class="word">Birthday!</span>
+        </h2>
+
+        <p id="message" style="font-size:clamp(15px,4vw,18px);color:#00BFFF;line-height:1.8;">
+        </p>
+        
+        <div id="heart" class="heart">💙</div>
+        <button class="continueBtn" onclick="goToSlide3()">Continue</button>
+      </div>
+    </div>
+
+    <!-- 🌌 PAGE 3 -->
+    <div id="slide3" style="display:none;opacity:0;transition:opacity 1s ease;position:fixed;top:0;left:0;width:100vw;height:100vh;overflow:hidden;">
+      <img src="https://i.imgur.com/beSNiGV.jpeg" alt="Milky Way Lupines" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;">
+      
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:100%;display:flex;justify-content:center;">
+        <div id="page3Message" class="page3-text">
+          
+          <!-- 📜 SCROLL DOWN NOTICE FOR PAGE 3 (SAME COLOR AS BUTTON BACKGROUND #6495ED) -->
+          <div id="scrollNotice3" style="text-align:center;margin-bottom:20px;color:#6495ED;font-family:'Dancing Script',cursive;font-size:clamp(18px,5vw,24px);animation:bounce 2s infinite;">
+            ⬇ Scroll down ⬇
+          </div>
+          
+        </div>
+      </div>
+      
+      <button class="continueBtn" onclick="goToSlide4()" style="position:absolute;bottom:30px;z-index:99;">Continue</button>
+    </div>
+    <!-- 💫 PAGE 4 WITH CONFETTI -->
+    <div id="slide4" style="display:none;opacity:0;transition:opacity 1s ease;position:fixed;top:0;left:0;width:100vw;height:100vh;overflow:hidden;">
+      <img src="https://i.imgur.com/A4Td2RX.jpeg" alt="Page 4 Background" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;">
+      
+      <div id="confettiContainer" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;pointer-events:none;"></div>
+      
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;width:100%;display:flex;justify-content:center;flex-direction:column;align-items:center;">
+        <p style="font-family:'Dancing Script',cursive;color:#00BFFF;font-size:clamp(18px,5vw,24px);line-height:1.9;text-align:center;max-width:85%;">There is a poem I made 8 months ago, I wanted to share it to you.</p>
+        <button class="continueBtn" onclick="goToSlide5()" style="margin-top:25px;">Continue</button>
+      </div>
+    </div>
+
+    <!-- ✨ PAGE 5 WITH THE POEM -->
+    <div id="slide5" style="display:none;opacity:0;transition:opacity 1s ease;position:fixed;top:0;left:0;width:100vw;height:100vh;overflow:hidden;">
+      <img src="https://i.imgur.com/miRJnBc.jpeg" alt="Page 5 Background" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;">
+      
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:100%;max-width:90%;max-height:85vh;overflow-y:auto;padding:20px;padding-bottom:60px;">
+        
+        <!-- SCROLL DOWN NOTICE (SAME COLOR AS BUTTON BACKGROUND #6495ED) -->
+        <div id="scrollNotice" style="text-align:center;margin-bottom:20px;color:#6495ED;font-family:'Dancing Script',cursive;font-size:clamp(18px,5vw,24px);animation:bounce 2s infinite;">
+          ⬇ Scroll down ⬇
+        </div>
+        
+        <h2 id="page5Heading" style="font-family:'Dancing Script',cursive;color:#00BFFF;font-size:clamp(40px,10vw,65px);margin-bottom:35px;text-align:center;">Introspect</h2>
+        <p id="page5Text" style="font-family:'Dancing Script',cursive;color:#FFFFFF;font-size:clamp(22px,6vw,32px);line-height:2.2;text-align:center;white-space:pre-line;"></p>
+        
+        <!-- CONTINUE BUTTON AT THE VERY BOTTOM -->
+        <div style="text-align:center;margin-top:50px;">
+          <button class="continueBtn" onclick="goToSlide6()">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✨ PAGE 6 -->
+    <div id="slide6" style="display:none;opacity:0;transition:opacity 1s ease;position:fixed;top:0;left:0;width:100vw;height:100vh;overflow:hidden;">
+      <img src="https://i.imgur.com/OVbkE6u.jpeg" alt="Page 6 Background" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;">
+      
+      <div id="confettiContainer6" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;pointer-events:none;"></div>
+      
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;width:100%;display:flex;justify-content:center;flex-direction:column;align-items:center;">
+        <p style="font-family:'Dancing Script',cursive;color:#00BFFF;font-size:clamp(18px,5vw,24px);line-height:1.9;text-align:center;max-width:85%;">There's 2 poems I made for your birthday.</p>
+        <button class="continueBtn" onclick="goToSlide7()" style="margin-top:25px;">Continue</button>
+      </div>
+    </div>
+    <!-- ✨ PAGE 7 -->
+    <div id="slide7" style="display:none;opacity:0;transition:opacity 1s ease;position:fixed;top:0;left:0;width:100vw;height:100vh;overflow:hidden;">
+      <img src="https://i.imgur.com/N7xhZcw.jpeg" alt="Page 7 Background" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;">
+      
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:100%;max-width:90%;max-height:85vh;overflow-y:auto;padding:20px;padding-bottom:60px;">
+        
+        <!-- SCROLL DOWN NOTICE (SAME COLOR AS BUTTON BACKGROUND #6495ED) -->
+        <div id="scrollNotice7" style="text-align:center;margin-bottom:20px;color:#6495ED;font-family:'Dancing Script',cursive;font-size:clamp(18px,5vw,24px);animation:bounce 2s infinite;">
+          ⬇ Scroll down ⬇
+        </div>
+        
+        <h2 id="page7Heading" style="font-family:'Dancing Script',cursive;color:#00BFFF;font-size:clamp(40px,10vw,65px);margin-bottom:35px;text-align:center;">Who You Are To Me</h2>
+        <p id="page7Text" style="font-family:'Dancing Script',cursive;color:#FFFFFF;font-size:clamp(22px,6vw,32px);line-height:2.2;text-align:center;white-space:pre-line;"></p>
+        
+        <!-- SEE THE OTHER POEM BUTTON AT THE VERY BOTTOM -->
+        <div style="text-align:center;margin-top:50px;">
+          <button class="continueBtn" onclick="goToSlide8()">See the other poem.</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✨ PAGE 8 -->
+    <div id="slide8" style="display:none;opacity:0;transition:opacity 1s ease;position:fixed;top:0;left:0;width:100vw;height:100vh;overflow:hidden;">
+      <img src="https://i.imgur.com/IlKePti.jpeg" alt="Page 8 Background" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;">
+      
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:100%;max-width:90%;max-height:85vh;overflow-y:auto;padding:20px;padding-bottom:60px;">
+        
+        <!-- SCROLL DOWN NOTICE (SAME COLOR AS BUTTON BACKGROUND #6495ED) -->
+        <div id="scrollNotice8" style="text-align:center;margin-bottom:20px;color:#6495ED;font-family:'Dancing Script',cursive;font-size:clamp(18px,5vw,24px);animation:bounce 2s infinite;">
+          ⬇ Scroll down ⬇
+        </div>
+        
+        <h2 id="page8Heading" style="font-family:'Dancing Script',cursive;color:#00BFFF;font-size:clamp(40px,10vw,65px);margin-bottom:35px;text-align:center;">If</h2>
+        <p id="page8Text" style="font-family:'Dancing Script',cursive;color:#FFFFFF;font-size:clamp(22px,6vw,32px);line-height:2.2;text-align:center;white-space:pre-line;"></p>
+        
+        <!-- CONTINUE BUTTON AT THE VERY BOTTOM -->
+        <div style="text-align:center;margin-top:50px;">
+          <button class="continueBtn" onclick="goToSlide9()">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✨ PAGE 9 (NEW FINAL PAGE!) -->
+    <div id="slide9" style="display:none;opacity:0;transition:opacity 1s ease;position:fixed;top:0;left:0;width:100vw;height:100vh;overflow:hidden;">
+      <img src="https://i.imgur.com/ypyK7jB.jpeg" alt="Page 9 Background" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;">
+      
+      <div id="confettiContainer9" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;pointer-events:none;"></div>
+      
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;width:100%;max-width:90%;padding:25px;">
+        <p style="font-family:'Dancing Script',cursive;color:#00BFFF;font-size:clamp(22px,6vw,32px);line-height:2.2;text-align:center;">
+          Thank you for taking your time to check this website I made for you and read what I've written here. I hope you enjoyed this surprise and I hope you like it too. I appreciate it that you've given your time for this. I just wanted to remind you that you're amazing and that you're special to me. Once again, Happy Birthday Khea!🎉🎉🥳Enjoy your day.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      let lastX = null, lastY = null;
+      const btnSize = 140, screenPad = 20;
+
+      function runAway() {
+        const btn = document.getElementById('noButton');
+        const yes = document.getElementById('yesButton');
+        const rect = yes.getBoundingClientRect();
+        const spots = [
+          { x: rect.left - 170, y: rect.top - 90 },
+          { x: rect.right + 30, y: rect.top - 90 },
+          { x: rect.left - 170, y: rect.top + 20 },
+          { x: rect.right + 30, y: rect.top + 20 }
+        ];
+        let pick;
+        do { pick = spots[Math.floor(Math.random() * spots.length)]; }
+        while (pick.x === lastX && pick.y === lastY);
+        lastX = pick.x; lastY = pick.y;
+        pick.x = Math.max(screenPad, Math.min(pick.x, window.innerWidth - btnSize - screenPad));
+        pick.y = Math.max(screenPad, Math.min(pick.y, window.innerHeight - btnSize - screenPad));
+        btn.style.position = 'fixed';
+        btn.style.left = pick.x + 'px';
+        btn.style.top = pick.y + 'px';
+      }
+
+      function showDecorations() {
+        const order = ['bunting','balloons-top-left','partyhat','firework-top-right','firework-bottom-left','giftbox','balloons-bottom-right'];
+        order.forEach((id,i)=>setTimeout(()=>document.getElementById(id).classList.add('show'),i*650));
+      }
+
+      function startConfetti() {
+        const container = document.getElementById('confettiContainer');
+        const colors = ['#FF6B6B','#4ECDC4','#FFE66D','#FF8A5B','#7BED9F','#70A1FF'];
+        for(let i = 0; i < 80; i++) {
+          const confetti = document.createElement('div');
+          confetti.style.position = 'absolute';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.top = '-10px';
+          confetti.style.width = '8px';
+          confetti.style.height = '8px';
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+          confetti.style.animation = `fall ${3 + Math.random() * 4}s linear forwards`;
+          confetti.style.animationDelay = Math.random() * 2 + 's';
+          container.appendChild(confetti);
+        }
+      }
+
+      function startConfetti6() {
+        const container = document.getElementById('confettiContainer6');
+        const colors = ['#FF6B6B','#4ECDC4','#FFE66D','#FF8A5B','#7BED9F','#70A1FF'];
+        for(let i = 0; i < 100; i++) {
+          const confetti = document.createElement('div');
+          confetti.style.position = 'absolute';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.top = '-10px';
+          confetti.style.width = '8px';
+          confetti.style.height = '8px';
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+          confetti.style.animation = `fall ${3 + Math.random() * 4}s linear forwards`;
+          confetti.style.animationDelay = Math.random() * 2 + 's';
+          container.appendChild(confetti);
+        }
+      }
+
+      function startConfetti9() {
+        const container = document.getElementById('confettiContainer9');
+        const colors = ['#FF6B6B','#4ECDC4','#FFE66D','#FF8A5B','#7BED9F','#70A1FF','#FF69B4','#FFFFFF'];
+        for(let i = 0; i < 120; i++) {
+          const confetti = document.createElement('div');
+          confetti.style.position = 'absolute';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.top = '-10px';
+          confetti.style.width = '8px';
+          confetti.style.height = '8px';
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+          confetti.style.animation = `fall ${3 + Math.random() * 4}s linear forwards`;
+          confetti.style.animationDelay = Math.random() * 2 + 's';
+          container.appendChild(confetti);
+        }
+      }
+      function typeWriter() {
+        const msg = document.getElementById('message');
+        const heart = document.getElementById('heart');
+        const toName = document.querySelectorAll('#toName .word');
+        const headWords = document.querySelectorAll('#slide2 h2 .word');
+        const text = "I hope this day will be happy for you. Enjoy your day. I wish you all the best. I also hope this day goes wonderfully for you. May it be filled with fun and wonderful things. Make every moment count and I hope all your best wishes come true.";
+        msg.innerHTML = text.split(' ').map(w=>`<span class="word">${w}</span>`).join(' ');
+        const allWords = msg.querySelectorAll('.word');
+        let i=0;
+        function next(){ 
+          if(i<allWords.length){ 
+            allWords[i].classList.add('visible'); 
+            i++; 
+            setTimeout(next,350); 
+          } else {
+            setTimeout(()=>heart.classList.add('show'),500);
+          }
+        }
+        showDecorations();
+        setTimeout(()=>toName.forEach((w,i)=>setTimeout(()=>w.classList.add('visible'),i*350)),4500);
+        setTimeout(()=>headWords.forEach((w,i)=>setTimeout(()=>w.classList.add('visible'),i*500)),6000);
+        setTimeout(next,8000);
+      }
+
+      function typePage3Message() {
+        const msgBox = document.getElementById('page3Message');
+        const text = `You know, everytime I look at the skies. Especially the night skies when it's full of stars and the moon is bright almost as if it's glowing. I just wonder if you see the same skies too because when I look at the stars I remember your eyes. It's just captivating, I'm not trying to be poetic right now but these are my thoughts just being written as it comes to my mind. I just wanted to tell you how unique you are. Ever seen the stars and just thought of someone and wonder if ever they'd see the same beauty in those? Well, I did and that someone is you. Did you ever watch the night skies and just admire its beauty? I did and everytime I ask myself if you'd ever admire yourself the same too. I want you to know that you're amazing and that you're pretty. But those are not why I like you, yes they're part of the why but not the main reasons. I mean who wouldn't like you for that? But truth is, it's really your personality that made me fall for you in a way that made me want to know you more. Sometimes I just wonder what's going on in your thoughts because your words are so interesting that I can't help but make poetries out of my curiosities. There are so many poems I've made about you. Because some things are never enough for me to just express to you as words and sentences. Not even paragraphs seem to be enough. There's just something about you that makes my mind so creative and perhaps there's somehow a part of you that makes me feel understood. I could talk to anyone but not anyone could talk to me in a way that would make me want to continue the conversation. I could talk to other people and yet their words and thoughts would easily bore me to death. Death is an exaggeration but what would be another word I could choose. There are plenty of words but it won't be enough for me. You're my favorite person to talk to without me even noticing it. Maybe it's because for me, you're intellectual enough to understand things on a deeper sense. You're capable enough to talk about things in a much better way. You seem to consider most of your words before you say them and I find that very comforting and awesome because anybody else would just easily say whatever they could think of even though they do not really understand their own thoughts in a much better sense. You're special to me that I can't help but want to talk to you sometimes and perhaps that has become a bother so if ever you're busy or something just don't mind my messages:) it's fine. Also, you don't know this but you're quite the reason why I got into music. I know it's crazy but yes it's true. You like music so much that it made me like it too, it made me want to know what kind of music you liked, what kind of lyrics that made you feel happy, and what kind of music you find awesome and completely amazing to listen to. I wanted to know what kind of music resonated with you and I wanted to know them too. There are so many things about you that could make me think for a whole night and just write about it in either poems or as random thoughts. There are also so many poems and quotes that just reminded me of you and even songs. I want you to know that you are very amazing as an individual and very unique as a person. I care about you so I just wanted to tell you some of the things that I saw in you. And if you ask me, there are so many that I can't fit all of them in this message. But you can ask me anytime and I would tell you about more. If you could see yourself in my eyes, you would see much more than just a person. You'd probably be able to see the universe as a great comparison. The stars as a great metaphor for your beauty. The moon as a great word to use in poems that would talk about you. The skies as a great example to describe the vastness of the words that could be used in a poem that simply tells of one thing about you, and there are so many of those things that the sky wouldn't be enough. In a figurative sense of course, the sky wouldn't be enough. But of course we could never measure the sky but so are you, I couldn't measure you in any words nor describe you completely in anything that could be seen. You are a feeling that I couldn't help but describe as peace. You are like the calm oceans. Like the beautiful summer skies of an afternoon where everything is just great. I don't know how many times I've used the word "great" already so my apologies for that. But you truly are. I wish you could see yourself in my eyes, for in my eyes, you are the best. I just wanted you to know how special you are and you should be more proud of yourself. You can ask me anything about you and I could answer you so many things. You're also amazing to talk to about intellectual things which is the kind of conversations I also really enjoy.`;
+        
+        msgBox.innerHTML = `<div id="scrollNotice3" style="text-align:center;margin-bottom:20px;color:#6495ED;font-family:'Dancing Script',cursive;font-size:clamp(18px,5vw,24px);animation:bounce 2s infinite;">⬇ Scroll down ⬇</div>` + text.split(' ').map(w=>`<span class="page3-word">${w}</span>`).join(' ');
+        const allWords = msgBox.querySelectorAll('.page3-word');
+        let i = 0;
+        function next() {
+          if (i < allWords.length) {
+            allWords[i].classList.add('visible');
+            i++;
+            setTimeout(next, 350);
+          }
+        }
+        setTimeout(next, 800);
+      }
+      function typePage5Poem() {
+        const poemBox = document.getElementById('page5Text');
+        const poem = `I have looked within my heart,
+In there was a feeling I can't confidently describe,
+Like a love that continuously returns.
+
+I can't quite put the right words,
+But in retrospect, it is the feeling of a constant decision.
+Of choosing something I get tired of running away from,
+That 'something' would be love.
+
+It was not clear till I met you,
+You exist between the stars and the sun.
+An ethereal light you were,
+A moon of my nights.
+
+And so I looked within my mind,
+There I found an image,
+A vivid imagination of what I felt.
+On there I stood on a beach,
+Watching the beautiful sunrise from the east,
+Walking along the empty coast.
+There I figured out I wanted to walk the coast with you.
+Where land meets the ocean,
+I hope I'd get to meet your eyes.
+
+I have looked within to understand my own thoughts and feelings,
+So I've understood that I want to watch the sunrise along with you.
+No matter how long it takes,
+A decade or a century, even millenniums.
+If I get to see a smile on your face.
+If I get to be with you, I would also feel the same happiness.
+
+The waves would crash along the shores,
+And we'd together see the skies as we explore.
+We'd stay in the oceans a little bit more,
+As to the deep oceans we both adore.`;
+        
+        poemBox.innerHTML = '';
+        let charIndex = 0;
+        function typeChar() {
+          if(charIndex < poem.length) {
+            poemBox.innerHTML += poem[charIndex];
+            charIndex++;
+            setTimeout(typeChar, 60);
+          }
+        }
+        typeChar();
+      }
+
+      function typePage7Poem() {
+        const poemBox = document.getElementById('page7Text');
+        const poem = `You are the colors I've so adored,
+The calm I've sought,
+The peace I've wanted to feel.
+The light I've wanted to see.
+
+Your presence is like a beacon of hope,
+For a world that holds too much darkness.
+You are the moon in my darkest skies.
+The stars that shine on midnight days.
+
+Like the deep blue oceans,
+Your words are deep and inspiring.
+Like the peace that came,
+After a very long lonely war.
+
+You are the quiet,
+In a world full of noise.
+You are like the cosmos,
+In human form.`;
+        
+        poemBox.innerHTML = '';
+        let charIndex = 0;
+        function typeChar() {
+          if(charIndex < poem.length) {
+            poemBox.innerHTML += poem[charIndex];
+            charIndex++;
+            setTimeout(typeChar, 60);
+          }
+        }
+        typeChar();
+      }
+
+      function typePage8Poem() {
+        const poemBox = document.getElementById('page8Text');
+        const poem = `If you were a fire,
+Your spark would be enough to burn me,
+But I would gladly burn.
+
+If you were the moon,
+I'd stay awake the whole night.
+I would only sleep at day.
+
+If you were the stars,
+I would research so much about them.
+Just to know everything about you.
+
+If you were the ocean,
+I would spend my whole life sailing,
+For I would not wish to be on land.
+
+If you were the universe itself,
+I would spend a lifetime searching,
+In which galaxy we could talk.`;
+        
+        poemBox.innerHTML = '';
+        let charIndex = 0;
+        function typeChar() {
+          if(charIndex < poem.length) {
+            poemBox.innerHTML += poem[charIndex];
+            charIndex++;
+            setTimeout(typeChar, 60);
+          }
+        }
+        typeChar();
+      }
+      function goToSlide2() {
+        const s1 = document.getElementById('slide1');
+        const s2 = document.getElementById('slide2');
+        s1.style.opacity = '0';
+        setTimeout(()=>{ 
+          s1.style.display='none'; 
+          s2.style.display='block'; 
+          setTimeout(()=>{ 
+            s2.style.opacity='1';
+            typeWriter();
+          },50); 
+        },500);
+      }
+
+      function goToSlide3() {
+        const s2 = document.getElementById('slide2');
+        const s3 = document.getElementById('slide3');
+        s2.style.opacity = '0';
+        setTimeout(()=>{ 
+          s2.style.display='none'; 
+          s3.style.display='block'; 
+          setTimeout(()=>{ 
+            s3.style.opacity='1';
+            typePage3Message();
+          },50); 
+        },500);
+      }
+
+      function goToSlide4() {
+        const s3 = document.getElementById('slide3');
+        const s4 = document.getElementById('slide4');
+        s3.style.opacity = '0';
+        setTimeout(()=>{ 
+          s3.style.display='none'; 
+          s4.style.display='block'; 
+          setTimeout(()=>{ 
+            s4.style.opacity='1';
+            startConfetti();
+          },50); 
+        },500);
+      }
+
+      function goToSlide5() {
+        const s4 = document.getElementById('slide4');
+        const s5 = document.getElementById('slide5');
+        s4.style.opacity = '0';
+        setTimeout(()=>{ 
+          s4.style.display='none'; 
+          s5.style.display='block'; 
+          setTimeout(()=>{ 
+            s5.style.opacity='1';
+            typePage5Poem();
+          },50); 
+        },500);
+      }
+
+      function goToSlide6() {
+        const s5 = document.getElementById('slide5');
+        const s6 = document.getElementById('slide6');
+        s5.style.opacity = '0';
+        setTimeout(()=>{ 
+          s5.style.display='none'; 
+          s6.style.display='block'; 
+          setTimeout(()=>{ 
+            s6.style.opacity='1';
+            startConfetti6();
+          },50); 
+        },500);
+      }
+
+      function goToSlide7() {
+        const s6 = document.getElementById('slide6');
+        const s7 = document.getElementById('slide7');
+        s6.style.opacity = '0';
+        setTimeout(()=>{ 
+          s6.style.display='none'; 
+          s7.style.display='block'; 
+          setTimeout(()=>{ 
+            s7.style.opacity='1';
+            typePage7Poem();
+          },50); 
+        },500);
+      }
+
+      function goToSlide8() {
+        const s7 = document.getElementById('slide7');
+        const s8 = document.getElementById('slide8');
+        s7.style.opacity = '0';
+        setTimeout(()=>{ 
+          s7.style.display='none'; 
+          s8.style.display='block'; 
+          setTimeout(()=>{ 
+            s8.style.opacity='1';
+            typePage8Poem();
+          },50); 
+        },500);
+      }
+
+      function goToSlide9() {
+        const s8 = document.getElementById('slide8');
+        const s9 = document.getElementById('slide9');
+        s8.style.opacity = '0';
+        setTimeout(()=>{ 
+          s8.style.display='none'; 
+          s9.style.display='block'; 
+          setTimeout(()=>{ 
+            s9.style.opacity='1';
+            startConfetti9();
+          },50); 
+        },500);
+      }
+
+      window.onload = function() {
+        // Everything starts on slide 1
+      };
+    </script>
+  </body>
 </html>
